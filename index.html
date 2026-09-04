@@ -210,6 +210,18 @@
     background:rgba(7,10,14,.55);backdrop-filter:blur(6px);display:flex;gap:6px;
   }
   .frame-bar span{width:8px;height:8px;border-radius:50%;background:rgba(244,247,250,.35);}
+  .pf-visual--menguante{
+    display:flex;align-items:flex-end;justify-content:center;
+    background:
+      radial-gradient(circle at 50% 34%,rgba(201,150,60,.25),transparent 30%),
+      linear-gradient(145deg,#18372a,#0f211a);
+  }
+  .pf-visual--menguante::after{display:none;}
+  .pf-visual--menguante img{
+    width:174px;max-width:58%;margin-bottom:-20px;
+    border-radius:25px 25px 0 0;
+    box-shadow:0 18px 34px rgba(0,0,0,.36);
+  }
   .pf-body{padding:46px;display:flex;flex-direction:column;justify-content:center;}
   .pf-kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);}
   .pf-body h3{font-size:26px;margin-top:12px;font-family:var(--body);}
@@ -381,6 +393,44 @@
         <div class="eyebrow">Portafolio</div>
         <h2>Plataformas construidas de principio a fin</h2>
         <p>Proyectos propios, en producción, que muestran el mismo enfoque: arquitectura sólida primero, producto pulido después.</p>
+      </div>
+
+      <!-- Menguante -->
+      <div class="pf-card reveal">
+        <div class="pf-visual pf-visual--menguante">
+          <img src="menguante/assets/screen-fase.webp" alt="Pantalla principal de Menguante con fase lunar y actividades recomendadas">
+        </div>
+        <div class="pf-body">
+          <span class="pf-kicker">App para iPhone y iPad · Agricultura lunar</span>
+          <h3>Menguante</h3>
+          <p>App de agricultura lunar para fincas: traduce cada fase de la luna en actividades como siembra, poda y trasplante, y permite llevar una bitácora de campo. Funciona completamente sin conexión.</p>
+          <div class="pf-tags">
+            <span>iPhone &amp; iPad</span><span>100% offline</span><span>Calendario lunar</span><span>Bitácora de finca</span>
+          </div>
+          <a href="menguante/menguante.html" target="_blank" rel="noopener" class="pf-link">
+            Conocer Menguante
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mi Soda CR -->
+      <div class="pf-card reveal">
+        <div class="pf-visual" style="background-image:url('misodacr-preview.webp');">
+          <div class="frame-bar"><span></span><span></span><span></span></div>
+        </div>
+        <div class="pf-body">
+          <span class="pf-kicker">App para iPad · Gestión de restaurantes</span>
+          <h3>Mi Soda CR</h3>
+          <p>Aplicación para iPad creada para simplificar la gestión de sodas y restaurantes pequeños en Costa Rica. Ayuda a los emprendedores a organizar y operar su negocio desde una experiencia pensada para el día a día.</p>
+          <div class="pf-tags">
+            <span>iPad</span><span>Gestión de sodas</span><span>Costa Rica</span><span>Emprendimiento</span>
+          </div>
+          <a href="https://misodacr.com" target="_blank" rel="noopener" class="pf-link">
+            Visitar misodacr.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+          </a>
+        </div>
       </div>
 
       <!-- Raiz Volcanica -->

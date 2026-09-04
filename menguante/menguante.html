@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menguante — Agricultura lunar para tu finca</title>
+<meta name="description" content="Menguante es una app para iPhone y iPad que te dice qué actividades de finca favorece cada fase lunar y te ayuda a llevar la bitácora de siembra, poda y cosecha. 100% sin conexión.">
+<link rel="icon" type="image/webp" href="./assets/logo-icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f3ecdc;
+    --cream-2:#ece2cc;
+    --paper:#faf6ec;
+    --ink:#1c2420;
+    --ink-soft:#5a5f52;
+    --green-deep:#24402c;
+    --green-line:#2f4a35;
+    --olive:#6e7b3e;
+    --navy:#1f2e38;
+    --gold:#c9963c;
+    --border:rgba(28,36,32,0.14);
+    --border-strong:rgba(28,36,32,0.22);
+    --shadow:0 24px 50px -28px rgba(28,36,32,0.35);
+    --radius-lg:28px;
+    --radius-md:18px;
+    --maxw:1160px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;}
+  h1,h2,h3{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    line-height:1.08;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+  .eyebrow{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--olive);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:40;
+    background:rgba(243,236,220,0.86);
+    backdrop-filter:saturate(160%) blur(10px);
+    -webkit-backdrop-filter:saturate(160%) blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 32px;
+    max-width:var(--maxw);
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .brand img{width:34px;height:34px;border-radius:9px;}
+  .brand span{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    font-weight:600;
+  }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:36px;
+    font-size:14.5px;
+    font-weight:500;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 18px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .pill-ghost{
+    border:1px solid var(--border-strong);
+    color:var(--ink-soft);
+    background:transparent;
+  }
+  .developer-link{
+    text-decoration:none;
+    transition:color .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .developer-link:hover{
+    color:var(--green-deep);
+    border-color:var(--green-line);
+    background:rgba(110,123,62,.08);
+  }
+  .pill-dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--olive);
+    flex:none;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:76px 0 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(34px,4.6vw,56px);
+    margin-top:16px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--green-deep);
+  }
+  .hero p.lead{
+    margin-top:22px;
+    font-size:18px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:46ch;
+  }
+  .hero-ctas{
+    margin-top:32px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--green-deep);
+    color:var(--paper);
+    padding:14px 24px;
+    border-radius:999px;
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    box-shadow:0 14px 30px -14px rgba(36,64,44,0.55);
+  }
+  .btn-secondary{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--ink);
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+    border-bottom:1.5px solid var(--border-strong);
+    padding-bottom:2px;
+  }
+  .hero-meta{
+    margin-top:30px;
+    display:flex;
+    gap:26px;
+    flex-wrap:wrap;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .hero-meta span{display:flex;align-items:center;gap:8px;}
+  .hero-meta svg{width:16px;height:16px;flex:none;color:var(--olive);}
+
+  .hero-art{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .phone{
+    position:relative;
+    width:272px;
+    border-radius:40px;
+    background:var(--ink);
+    padding:12px;
+    box-shadow:var(--shadow);
+  }
+  .phone img{
+    border-radius:30px;
+    width:100%;
+    display:block;
+  }
+  .phone-notch{
+    position:absolute;
+    top:12px;left:50%;
+    transform:translateX(-50%);
+    width:96px;height:22px;
+    background:var(--ink);
+    border-radius:0 0 16px 16px;
+    z-index:2;
+  }
+  .hero-art::before{
+    content:"";
+    position:absolute;
+    width:420px;height:420px;
+    background:radial-gradient(circle,rgba(110,123,62,0.22),transparent 68%);
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    z-index:0;
+  }
+  .hero-art .phone{z-index:1;}
+  .floaty{
+    position:absolute;
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:12px 16px;
+    box-shadow:var(--shadow);
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    z-index:2;
+  }
+  .floaty strong{font-family:'Fraunces',serif;font-weight:600;font-size:14px;}
+  .floaty-1{top:10%;left:-8%;}
+  .floaty-2{bottom:8%;right:-10%;}
+  .floaty .swatch{
+    width:30px;height:30px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--cream-2);
+    flex:none;
+  }
+  .floaty .swatch svg{width:17px;height:17px;color:var(--green-deep);}
+
+  /* ---------- sections shared ---------- */
+  section{padding:96px 0;}
+  .section-head{
+    max-width:640px;
+    margin:0 0 56px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,40px);
+    margin-top:14px;
+  }
+  .section-head p{
+    margin-top:16px;
+    font-size:16.5px;
+    line-height:1.65;
+    color:var(--ink-soft);
+  }
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+
+  /* ---------- features ---------- */
+  .features{
+    background:var(--paper);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
+  .feature-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .feature-card{
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    padding:28px 24px;
+  }
+  .feature-icon{
+    width:44px;height:44px;
+    border-radius:12px;
+    background:var(--green-deep);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+  }
+  .feature-icon svg{width:22px;height:22px;color:var(--paper);}
+  .feature-card h3{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .feature-card p{
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- showcase / screenshots ---------- */
+  .showcase-row{
+    display:flex;
+    gap:24px;
+    overflow-x:auto;
+    padding:8px 4px 20px;
+    scroll-snap-type:x proximity;
+  }
+  .showcase-row::-webkit-scrollbar{height:8px;}
+  .showcase-row::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px;}
+  .showcase-item{
+    flex:0 0 auto;
+    scroll-snap-align:start;
+    width:240px;
+  }
+  .showcase-item .phone{
+    width:240px;
+    margin:0;
+  }
+  .showcase-cap{
+    margin-top:18px;
+    text-align:center;
+  }
+  .showcase-cap .tag{
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--olive);
+    margin-bottom:6px;
+  }
+  .showcase-cap h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:17px;
+  }
+  .showcase-cap p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-top:6px;
+    line-height:1.5;
+  }
+
+  /* ---------- philosophy ---------- */
+  .philosophy{
+    background:var(--green-deep);
+    color:var(--cream);
+  }
+  .philosophy .wrap{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .philosophy .eyebrow{color:#b9c79a;}
+  .philosophy h2{
+    color:var(--paper);
+    font-size:clamp(26px,3.2vw,36px);
+    margin-top:14px;
+  }
+  .philosophy blockquote{
+    margin:0;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:22px;
+    line-height:1.5;
+    color:var(--paper);
+    border-left:2px solid var(--olive);
+    padding-left:24px;
+  }
+  .philosophy blockquote cite{
+    display:block;
+    margin-top:16px;
+    font-family:'Inter',sans-serif;
+    font-style:normal;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:#b9c79a;
+  }
+  .philosophy-copy p{
+    font-size:15.5px;
+    line-height:1.75;
+    color:#d9e0cc;
+  }
+  .philosophy-copy p + p{margin-top:16px;}
+  .consensus-list{
+    margin-top:28px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .consensus-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:13.5px;
+    color:#d9e0cc;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;flex:none;}
+  .dot-high{background:#8fbf6e;}
+  .dot-mid{background:var(--gold);}
+
+  /* ---------- widgets spotlight ---------- */
+  .widgets .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .widgets-art{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    align-items:flex-end;
+  }
+  .widgets-art .phone{width:190px;}
+  .widgets-art .phone.tall{width:210px;transform:translateY(-18px);}
+  .widget-points{
+    margin-top:28px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .widget-point{
+    display:flex;
+    gap:16px;
+  }
+  .widget-point .num{
+    font-family:'Fraunces',serif;
+    font-size:15px;
+    font-weight:600;
+    color:var(--olive);
+    flex:none;
+    width:28px;
+  }
+  .widget-point h4{
+    font-size:15.5px;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .widget-point p{
+    font-size:14px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+
+  /* ---------- final CTA ---------- */
+  .cta-final{
+    background:var(--paper);
+    border-top:1px solid var(--border);
+  }
+  .cta-card{
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:64px 48px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-card::before{
+    content:"";
+    position:absolute;
+    width:520px;height:520px;
+    background:radial-gradient(circle,rgba(110,123,62,0.16),transparent 70%);
+    top:-220px;left:50%;
+    transform:translateX(-50%);
+  }
+  .cta-card > *{position:relative;}
+  .cta-card h2{
+    font-size:clamp(26px,3.4vw,38px);
+    max-width:22ch;
+    margin:14px auto 0;
+  }
+  .cta-card p{
+    margin-top:16px;
+    font-size:16px;
+    color:var(--ink-soft);
+    max-width:48ch;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .store-badge{
+    margin-top:32px;
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 26px;
+    border-radius:14px;
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .store-badge svg{width:26px;height:26px;flex:none;}
+  .store-badge .txt{text-align:left;line-height:1.25;}
+  .store-badge .txt .small{font-size:11px;opacity:0.75;display:block;}
+  .store-badge .txt .big{font-size:16px;font-weight:600;font-family:'Fraunces',serif;}
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:48px 0 40px;
+  }
+  .footer-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+    border-top:1px solid var(--border);
+    padding-top:32px;
+  }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .footer-brand img{width:26px;height:26px;border-radius:7px;}
+  .footer-brand span{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:15.5px;
+  }
+  footer .muted{
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width:920px){
+    .hero .wrap{grid-template-columns:1fr;gap:48px;}
+    .hero-art{order:-1;}
+    .hero p.lead{max-width:none;}
+    .nav-links{display:none;}
+    .feature-grid{grid-template-columns:1fr 1fr;}
+    .philosophy .wrap{grid-template-columns:1fr;gap:36px;}
+    .widgets .wrap{grid-template-columns:1fr;gap:36px;}
+    .widgets-art{order:-1;}
+    .floaty{display:none;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px;}
+    .feature-grid{grid-template-columns:1fr;}
+    .cta-card{padding:48px 24px;}
+    section{padding:72px 0;}
+    .hero{padding:52px 0 24px;}
+    .nav{padding:14px 20px;}
+    .nav .pill{display:none;}
+    .nav .developer-link{display:inline-flex;padding:8px 12px;font-size:12px;}
+    .widgets-art{gap:12px;}
+    .widgets-art .phone{width:148px;}
+    .widgets-art .phone.tall{width:162px;transform:translateY(-10px);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="#top">
+      <img src="./assets/logo-icon.webp" alt="Menguante">
+      <span>Menguante</span>
+    </a>
+    <div class="nav-links">
+      <a href="#funciones">Funciones</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#filosofia">Filosofía</a>
+      <a href="#widgets">Widgets</a>
+    </div>
+    <a class="pill pill-ghost developer-link" href="../">Conocé más del desarrollador&nbsp;→</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Agricultura lunar · Costa Rica</p>
+        <h1>La luna sabe cuándo. <em>Menguante</em> te lo recuerda.</h1>
+        <p class="lead">Una app para tu finca que traduce cada fase lunar en actividades concretas — siembra, poda, trasplante, corte de madera — y te deja llevar la bitácora de todo lo que hacés en el campo. Sin señal, sin depender de internet.</p>
+        <div class="hero-ctas">
+          <a class="pill" href="#cta" style="background:var(--green-deep);color:var(--paper);padding:14px 24px;">
+            <span class="pill-dot" style="background:var(--gold);"></span>
+            Próximamente en App Store
+          </a>
+          <a class="btn-secondary" href="#funciones">Ver funciones ↓</a>
+        </div>
+        <div class="hero-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.4 5.4 0 0 1 12 3Z"/></svg>
+            100% offline
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>
+            Calendario lunar completo
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5v14a2 2 0 0 0 2 2h13V5H6a2 2 0 1 1 0-4h15"/></svg>
+            Bitácora de finca
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="floaty floaty-1">
+          <span class="swatch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.4 5.4 0 0 1 12 3Z"/></svg>
+          </span>
+          <div><strong>Cuarto Menguante</strong><br>47% de iluminación</div>
+        </div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <img src="./assets/screen-fase.webp" alt="Pantalla de fase lunar actual en Menguante, mostrando el Cuarto Menguante y actividades recomendadas">
+        </div>
+        <div class="floaty floaty-2">
+          <span class="swatch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+          <div><strong>Trasplante</strong><br>Consenso alto</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="funciones">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Qué hace</p>
+        <h2>Todo lo que necesitás para leer la luna y llevar tu finca</h2>
+        <p>Dos módulos en una sola app: la guía lunar te dice qué hacer hoy, y la bitácora registra lo que ya hiciste.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.4 5.4 0 0 1 12 3Z"/></svg>
+          </div>
+          <h3>Fase actual</h3>
+          <p>Nombre de la fase, porcentaje de iluminación y las actividades que favorece hoy: siembra, poda, riego, plagas y más.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 3v3M16 3v3"/></svg>
+          </div>
+          <h3>Calendario lunar</h3>
+          <p>El mes completo con la fase de cada día. Tocá cualquier fecha para ver el detalle y planear con anticipación.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5v14a2 2 0 0 0 2 2h13V5H6a2 2 0 1 1 0-4h15"/></svg>
+          </div>
+          <h3>Bitácora de campo</h3>
+          <p>Registrá siembras, podas y cosechas por categoría, con búsqueda y filtros. Tu historial de finca, siempre a mano.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 18h6"/></svg>
+          </div>
+          <h3>Widgets y pantalla de bloqueo</h3>
+          <p>La fase del día y las actividades sugeridas, visibles sin abrir la app, en tu pantalla de inicio o bloqueo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capturas">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Capturas</p>
+        <h2>Un vistazo por dentro</h2>
+        <p>Diseñada para leerse rápido en el campo: tipografía clara, jerarquía simple y todo lo importante a un toque de distancia.</p>
+      </div>
+      <div class="showcase-row">
+        <div class="showcase-item">
+          <div class="phone"><div class="phone-notch"></div><img src="./assets/screen-fase.webp" alt="Pantalla de fase actual"></div>
+          <div class="showcase-cap">
+            <span class="tag">Fase actual</span>
+            <h4>Qué hacer hoy</h4>
+            <p>Fase, iluminación y actividades recomendadas, ordenadas por consenso.</p>
+          </div>
+        </div>
+        <div class="showcase-item">
+          <div class="phone"><div class="phone-notch"></div><img src="./assets/screen-calendario.webp" alt="Pantalla de calendario lunar mensual"></div>
+          <div class="showcase-cap">
+            <span class="tag">Calendario</span>
+            <h4>El mes completo</h4>
+            <p>Vista mensual con cada fase, más las actividades sugeridas del día.</p>
+          </div>
+        </div>
+        <div class="showcase-item">
+          <div class="phone"><div class="phone-notch"></div><img src="./assets/screen-detalle.webp" alt="Pantalla de detalle de una actividad recomendada"></div>
+          <div class="showcase-cap">
+            <span class="tag">Detalle</span>
+            <h4>El porqué de cada actividad</h4>
+            <p>Explicación corta de la lógica tradicional detrás de cada recomendación.</p>
+          </div>
+        </div>
+        <div class="showcase-item">
+          <div class="phone"><div class="phone-notch"></div><img src="./assets/screen-bitacora.webp" alt="Pantalla de bitácora de finca"></div>
+          <div class="showcase-cap">
+            <span class="tag">Bitácora</span>
+            <h4>Tu historial de finca</h4>
+            <p>Buscá y filtrá por categoría: siembra, poda, riego, abono y más.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="philosophy" id="filosofia">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Nuestra filosofía</p>
+        <h2>Tradición campesina, presentada con honestidad</h2>
+        <div class="philosophy-copy" style="margin-top:20px;">
+          <p>Cada recomendación en Menguante viene de tres fuentes: la tradición campesina y forestal centroamericana, la agricultura biodinámica y estudios académicos hechos en la región. No siempre coinciden — y la app no lo esconde.</p>
+          <p>Por eso marcamos cada actividad según qué tan de acuerdo están las fuentes entre sí.</p>
+        </div>
+        <div class="consensus-list">
+          <div class="consensus-item"><span class="dot dot-high"></span>Consenso alto — las fuentes coinciden con fuerza</div>
+          <div class="consensus-item"><span class="dot dot-mid"></span>Consenso parcial — hay variantes según la tradición</div>
+        </div>
+      </div>
+      <blockquote>
+        “Basado en tradición agrícola, no en consenso científico.”
+        <cite>Aviso presente en cada actividad de la app</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="widgets" id="widgets">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Siempre a la vista</p>
+        <h2>La fase de hoy, sin abrir la app</h2>
+        <div class="widget-points">
+          <div class="widget-point">
+            <span class="num">01</span>
+            <div>
+              <h4>Widget de pantalla de inicio</h4>
+              <p>Fase actual, porcentaje de iluminación y actividades sugeridas, directo en tu pantalla principal.</p>
+            </div>
+          </div>
+          <div class="widget-point">
+            <span class="num">02</span>
+            <div>
+              <h4>Pantalla de bloqueo</h4>
+              <p>Un vistazo rápido a la fase del día y la actividad recomendada, sin desbloquear el teléfono.</p>
+            </div>
+          </div>
+          <div class="widget-point">
+            <span class="num">03</span>
+            <div>
+              <h4>Cálculo 100% local</h4>
+              <p>La fase lunar se calcula en el dispositivo. No necesitás señal ni conexión para saber qué día es hoy en el ciclo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="widgets-art">
+        <div class="phone tall"><div class="phone-notch"></div><img src="./assets/screen-lockscreen.webp" alt="Widget de Menguante en la pantalla de bloqueo del iPhone"></div>
+        <div class="phone"><div class="phone-notch"></div><img src="./assets/screen-widget.webp" alt="Widget de Menguante en la pantalla de inicio del iPhone"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final" id="cta">
+    <div class="wrap">
+      <div class="cta-card">
+        <p class="eyebrow">Lanzamiento</p>
+        <h2>Menguante está en desarrollo, con lanzamiento próximo en App Store</h2>
+        <p>Se está construyendo primero para iPhone y iPad, pensada para el campo costarricense y para cualquier finca que quiera llevar el ritmo de la luna.</p>
+        <div class="store-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.13 7.31c1.35.07 2.29.74 3.08.8.66-.13 1.66-.85 2.99-.72 2.48.2 4.34 1.36 5.4 3.48-4.9 3.02-4.05 9.06 1.5 10.62-.86 1.14-1.68 2.19-2.65 3.79z"/></svg>
+          <span class="txt">
+            <span class="small">Próximamente en</span>
+            <span class="big">App Store</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <img src="./assets/logo-icon.webp" alt="Menguante">
+      <span>Menguante</span>
+    </div>
+    <p class="muted">App de agricultura lunar hecha en Costa Rica.</p>
+    <p class="muted">© 2026 Menguante</p>
+  </div>
+</footer>
+
+</body>
+</html>
