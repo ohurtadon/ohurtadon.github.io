@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oscar Hurtado — Ingeniero de Software Senior &amp; Arquitecto Cloud &amp; AI</title>
+<title>Oscar Hurtado — Ingeniero de Software Senior &amp; Arquitecto Cloud e IA</title>
 <meta name="description" content="Ingeniero de software con 14 años de experiencia en arquitecturas escalables en la nube e IA. Desarrollo a la medida desde Guanacaste, Costa Rica.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CR">
-<meta property="og:title" content="Oscar Hurtado — Ingeniero de Software Senior &amp; Arquitecto Cloud &amp; AI">
+<meta property="og:title" content="Oscar Hurtado — Ingeniero de Software Senior &amp; Arquitecto Cloud e IA">
 <meta property="og:description" content="Software a la medida, arquitecturas cloud e IA aplicada para negocios reales.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Oscar Hurtado — Ingeniero de Software Senior &amp; Arquitecto Cloud &amp; AI">
+<meta name="twitter:title" content="Oscar Hurtado — Ingeniero de Software Senior &amp; Arquitecto Cloud e IA">
 <meta name="twitter:description" content="Software a la medida, arquitecturas cloud e IA aplicada para negocios reales.">
 <link rel="icon" type="image/webp" href="favicon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="transiciones.js"></script>
 <style>
   :root{
     --bg:#070A0E;
@@ -28,13 +29,13 @@
     --text-dim:#D7DCE2;
 
     --blue:#1FA9DE;
-    --blue-strong:#1487B8;
+    --blue-strong:#5CC3EC;
+    --on-blue:#04121C;
     --blue-soft:#7FC9EA;
     --navy:#0B2C57;
 
     --chip:#F2F4F7;
 
-    --display:'Fraunces', serif;
     --body:'Space Grotesk', sans-serif;
     --mono:'JetBrains Mono', monospace;
 
@@ -58,11 +59,6 @@
   }
   img{max-width:100%;display:block;}
 
-  body::before{
-    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
-    opacity:.035;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
   a{color:inherit;text-decoration:none;}
   ::selection{background:var(--blue);color:var(--bg);}
   :focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px;border-radius:2px;}
@@ -70,7 +66,6 @@
   .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px;}
 
   h1,h2,h3{font-family:var(--body);font-weight:700;line-height:1.08;margin:0;color:var(--text);}
-  h1 em, h2 em{font-family:var(--display);font-style:italic;font-weight:500;color:var(--blue-soft);}
   p{margin:0;}
 
   .eyebrow{
@@ -86,17 +81,22 @@
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding-block:16px;}
   .logo-chip{
-    display:inline-flex;align-items:center;padding:0;transition:transform .2s ease;
+    display:inline-flex;align-items:center;margin-left:-6px;transition:transform .2s ease;
   }
   .logo-chip:hover{transform:translateY(-1px);}
   .logo-chip img{height:42px;width:auto;display:block;}
-  .nav-links{display:flex;gap:34px;align-items:center;font-size:14.5px;}
+  .nav-links{position:relative;display:flex;gap:34px;align-items:center;font-size:14.5px;}
   .nav-links a{color:var(--muted);transition:color .2s ease;}
-  .nav-links a:hover{color:var(--text);}
+  .nav-links a:hover,.nav-links a[aria-current]{color:var(--text);}
+  .nav-indicator{
+    position:absolute;left:0;bottom:-2px;width:1px;height:2px;background:var(--blue);
+    transform-origin:left;opacity:0;pointer-events:none;
+    transition:transform 380ms var(--ease-in-out), opacity 200ms var(--ease-out);
+  }
   .nav-cta{
-    font-family:var(--mono);font-size:13px;color:#fff !important;
+    font-family:var(--mono);font-size:13px;color:var(--on-blue) !important;
     background:var(--blue);padding:9px 18px;border-radius:100px;
     transition:background 200ms var(--ease-out), transform 160ms var(--ease-out);
   }
@@ -105,44 +105,23 @@
   .nav-toggle{display:none;}
 
   /* ---------- HERO ---------- */
-  .hero{padding:104px 0 96px;position:relative;overflow:hidden;}
-  .hero-glow{
-    position:absolute;top:0;left:0;width:560px;height:560px;
-    background:radial-gradient(circle, rgba(31,169,222,.20), rgba(31,169,222,.06) 45%, transparent 72%);
-    border-radius:50%;pointer-events:none;z-index:0;
-    transform:translate3d(50%,20%,0) translate(-50%,-50%);
-    will-change:transform;
-  }
-  .hero-single{max-width:900px;position:relative;z-index:1;}
-  .badges-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;}
-  .pill-badge{
-    font-family:var(--mono);font-size:12px;letter-spacing:.04em;
-    color:var(--muted);border:1px solid var(--line);border-radius:100px;
-    padding:9px 16px;display:inline-flex;align-items:center;gap:9px;
-  }
-  .dot-live{
-    width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;
-    box-shadow:0 0 0 3px rgba(31,169,222,.18), 0 0 12px 1px rgba(31,169,222,.55);
-    animation:pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.45;}}
-
-  .hero h1{font-size:clamp(34px,4.8vw,54px);}
-  .hero-sub{
-    margin-top:26px;max-width:640px;color:var(--muted);font-size:17.5px;
-  }
+  .hero{padding:88px 0 112px;overflow:clip;}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;}
+  .hero h1{font-size:clamp(28px,3.8vw,48px);letter-spacing:-.03em;}
+  .hero h1 .line{display:block;overflow:clip;overflow-clip-margin:.02em;padding-bottom:.14em;margin-bottom:-.1em;}
+  .hero h1 .line > span{display:block;}
+  .hero-sub{margin-top:24px;max-width:540px;color:var(--muted);font-size:17.5px;}
   .hero-sub strong{color:var(--text-dim);font-weight:600;}
 
-  .cases-box{
-    margin-top:34px;border:1px solid var(--line);border-radius:12px;
-    padding:16px 20px;font-family:var(--mono);font-size:13px;color:var(--muted);
-    display:flex;gap:10px;flex-wrap:wrap;align-items:center;
-    max-width:fit-content;
-  }
-  .cases-box .cases-label{color:var(--text-dim);letter-spacing:.04em;}
-  .cases-box a{color:var(--blue);}
-  .cases-box a:hover{color:var(--blue-soft);}
-  .cases-box .sep{color:var(--line);}
+  .stage{position:relative;aspect-ratio:1/.86;}
+  .stage a{position:absolute;display:block;}
+  .stage-raiz{top:0;right:0;width:80%;}
+  .stage-camelia{bottom:5%;left:0;width:82%;}
+  .stage-phone{bottom:0;right:0;width:25%;}
+  .stage img,.pf-phone{box-shadow:0 26px 60px -18px rgba(0,0,0,.75);}
+  .stage img{width:100%;height:auto;border-radius:10px;transition:transform 260ms var(--ease-out);}
+  .stage .stage-phone img{border-radius:18px;}
+  @media (hover:hover) and (pointer:fine){.stage a:hover img{transform:translateY(-6px);}}
 
   .hero-actions{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap;}
   .btn{
@@ -151,16 +130,13 @@
     border:1px solid transparent;cursor:pointer;
     transition:transform 160ms var(--ease-out), background 200ms var(--ease-out), border-color 200ms var(--ease-out);
   }
-  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary{background:var(--blue);color:var(--on-blue);}
   .btn-primary:hover{background:var(--blue-strong);transform:translateY(-2px);}
   .btn-ghost{border-color:var(--line);color:var(--text);}
   .btn-ghost:hover{border-color:var(--text);transform:translateY(-2px);}
   .btn:active{transform:scale(.97);}
   .btn svg{width:14px;height:14px;transition:transform 200ms var(--ease-out);}
   .btn:hover svg{transform:translate(3px,-3px);}
-
-  .btn-magnetic.magnetic-active{transition:background 200ms var(--ease-out), border-color 200ms var(--ease-out);will-change:transform;}
-  .btn-magnetic.magnetic-active:hover{transform:none;}
 
   .btn-whatsapp svg{width:18px;height:18px;transition:color 200ms var(--ease-out);}
   .btn-whatsapp:hover{border-color:#25D366;color:#25D366;}
@@ -186,45 +162,23 @@
 
   /* ---------- PORTFOLIO ---------- */
   #portafolio{border-top:1px solid var(--line);}
-  .pf-card{
-    display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);
-    border-radius:20px;overflow:hidden;margin-bottom:32px;background:var(--panel);
-  }
+  .pf-card{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center;}
+  .pf-card + .pf-card{margin-top:88px;}
+  .pf-card:nth-child(even){grid-template-columns:1fr 1.2fr;}
   .pf-card:nth-child(even) .pf-visual{order:2;}
   .pf-visual{
-    position:relative;min-height:340px;background-size:cover;background-position:left top;
-    background-color:#000;overflow:hidden;
-    clip-path:inset(0 0 100% 0);transition:clip-path 700ms var(--ease-out);
+    display:grid;grid-template:100%/100%;place-items:center;aspect-ratio:16/11;overflow:hidden;
+    border-radius:20px;background:var(--tint,var(--panel));
   }
-  .pf-card.reveal.in .pf-visual{clip-path:inset(0 0 0 0);}
-  .pf-visual::after{
-    content:"";position:absolute;inset:0;background-size:inherit;background-position:inherit;background-image:inherit;
-    transition:transform 400ms var(--ease-in-out);
-  }
-  @media (hover:hover) and (pointer:fine){
-    .pf-card:hover .pf-visual{transform:none;}
-    .pf-card:hover .pf-visual::after{transform:scale(1.045);}
-  }
-  .pf-visual .frame-bar{
-    position:absolute;top:0;left:0;right:0;padding:10px 14px;z-index:1;
-    background:rgba(7,10,14,.55);backdrop-filter:blur(6px);display:flex;gap:6px;
-  }
+  .pf-window{width:88%;border-radius:10px;overflow:hidden;box-shadow:0 26px 50px -20px rgba(0,0,0,.6);}
+  .pf-window img{width:100%;height:auto;}
+  .frame-bar{display:flex;gap:6px;padding:9px 12px;background:#1B232C;}
   .frame-bar span{width:8px;height:8px;border-radius:50%;background:rgba(244,247,250,.35);}
-  .pf-visual--menguante{
-    display:flex;align-items:flex-end;justify-content:center;
-    background:
-      radial-gradient(circle at 50% 34%,rgba(201,150,60,.25),transparent 30%),
-      linear-gradient(145deg,#18372a,#0f211a);
-  }
-  .pf-visual--menguante::after{display:none;}
-  .pf-visual--menguante img{
-    width:174px;max-width:58%;margin-bottom:-20px;
-    border-radius:25px 25px 0 0;
-    box-shadow:0 18px 34px rgba(0,0,0,.36);
-  }
-  .pf-body{padding:46px;display:flex;flex-direction:column;justify-content:center;}
+  .pf-phone-link{height:90%;aspect-ratio:414/900;}
+  .pf-phone{width:100%;height:100%;border-radius:20px;}
+  .pf-body{display:flex;flex-direction:column;justify-content:center;}
   .pf-kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);}
-  .pf-body h3{font-size:26px;margin-top:12px;font-family:var(--body);}
+  .pf-body h3{font-size:30px;margin-top:12px;font-family:var(--body);}
   .pf-body p{color:var(--muted);margin-top:14px;font-size:15px;}
   .pf-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
   .pf-tags span{
@@ -257,45 +211,75 @@
   .footer-logo{display:inline-flex;align-items:center;}
   .footer-logo img{height:24px;width:auto;}
 
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity 450ms var(--ease-out), transform 450ms var(--ease-out);}
-  .reveal.in{opacity:1;transform:translateY(0);}
+  /* ---------- MOVIMIENTO ----------
+     Todo es CSS y opcional: sin soporte o con movimiento reducido, el contenido se ve completo. */
+  @keyframes line-up{from{transform:translateY(110%);}}
+  @keyframes fade{from{opacity:0;}}
+  @keyframes rise{from{opacity:0;transform:translateY(70px) scale(.96);}}
+  @keyframes drift{to{translate:var(--dx,0) var(--dy,0);}}
+  @keyframes pf-in{from{transform:translateY(48px) scale(.84);}}
 
-  .services-grid.reveal .service{opacity:0;transform:translateY(14px);transition:opacity 450ms var(--ease-out), transform 450ms var(--ease-out);}
-  .services-grid.reveal.in .service{opacity:1;transform:translateY(0);}
-  .services-grid.reveal.in .service:nth-child(1){transition-delay:0ms;}
-  .services-grid.reveal.in .service:nth-child(2){transition-delay:60ms;}
-  .services-grid.reveal.in .service:nth-child(3){transition-delay:120ms;}
-  .services-grid.reveal.in .service:nth-child(4){transition-delay:180ms;}
-  .services-grid.reveal.in .service:nth-child(5){transition-delay:240ms;}
-  .services-grid.reveal.in .service:nth-child(6){transition-delay:300ms;}
+  @media (prefers-reduced-motion:no-preference){
+    @view-transition{navigation:auto;}
 
-  @media (prefers-reduced-motion: reduce){
+    .hero h1 .line > span{animation:line-up 800ms var(--ease-out) backwards;}
+    .hero h1 .line:nth-child(2) > span{animation-delay:90ms;}
+    .hero h1 .line:nth-child(3) > span{animation-delay:180ms;}
+    .hero-sub,.hero-actions{animation:fade 600ms 420ms var(--ease-out) backwards;}
+    .stage a{animation:rise 900ms var(--delay,0ms) var(--ease-out) backwards;}
+    .stage-raiz{--delay:260ms;--dx:22px;--dy:-46px;}
+    .stage-camelia{--delay:380ms;--dx:-22px;--dy:8px;}
+    .stage-phone{--delay:500ms;--dy:-92px;}
+
+    @supports (animation-timeline:view()){
+      .stage a{
+        animation:rise 900ms var(--delay,0ms) var(--ease-out) backwards, drift linear both;
+        animation-timeline:auto, scroll(root);
+        animation-range:normal, 0 700px;
+      }
+      .pf-window,.pf-phone-link{
+        animation:pf-in linear both;animation-timeline:view();animation-range:entry 0% cover 42%;
+      }
+    }
+    .from-page .hero :is(.line > span,.hero-sub,.hero-actions,.stage a){animation-delay:-2s, 0s;}
+  }
+  ::view-transition-group(menguante-phone){animation-duration:520ms;animation-timing-function:cubic-bezier(0.77,0,0.175,1);}
+
+  @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
-    .reveal,.reveal .service,.dot-live{animation:none !important;transition:none !important;opacity:1 !important;transform:none !important;}
-    .pf-visual{clip-path:inset(0 0 0 0) !important;transition:none !important;}
+    *,*::before,*::after{transition-duration:.01ms !important;}
   }
 
   @media (max-width:900px){
     .services-grid{grid-template-columns:1fr;}
-    .pf-card{grid-template-columns:1fr;}
+    .hero-grid{grid-template-columns:1fr;gap:56px;}
+    .hero h1{font-size:clamp(22px,7.8vw,54px);}
+    .stage{max-width:620px;}
+    .pf-card,.pf-card:nth-child(even){grid-template-columns:1fr;gap:28px;}
+    .pf-card + .pf-card{margin-top:64px;}
     .pf-card:nth-child(even) .pf-visual{order:0;}
-    .pf-visual{min-height:240px;}
+    .pf-visual:has(.pf-phone){aspect-ratio:1;}
   }
   @media (max-width:720px){
     .nav{
-      position:relative;isolation:isolate;min-height:74px;padding:16px 0;
+      position:relative;isolation:isolate;min-height:74px;
     }
     .logo-chip,.nav-toggle{position:relative;z-index:2;}
     .nav-links{
       position:fixed;top:74px;left:0;right:0;z-index:1;background:var(--bg);
       flex-direction:column;align-items:flex-start;padding:20px 28px 26px;gap:18px;
-      transform:translateY(-130%);transition:transform 280ms var(--ease-drawer);
+      transform:translateY(-130%);visibility:hidden;
+      transition:transform 280ms var(--ease-drawer), visibility 0s 280ms;
     }
-    .nav-links.open{transform:translateY(0);}
-    .nav-toggle{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
-    .nav-toggle span{width:22px;height:2px;background:var(--text);display:block;}
+    .nav-links.open{transform:translateY(0);visibility:visible;transition-delay:0s;}
+    .nav-indicator{display:none;}
+    .nav-toggle{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:14px 11px;margin-right:-11px;}
+    .nav-toggle span{width:22px;height:2px;background:var(--text);display:block;transition:transform 280ms var(--ease-drawer), opacity 160ms var(--ease-out);}
+    .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+    .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
     section{padding:72px 0;}
-    .hero{padding:64px 0 56px;}
+    .hero{padding:48px 0 72px;}
     .contact-info{gap:28px;}
   }
 </style>
@@ -309,6 +293,7 @@
       <a href="#servicios">Servicios</a>
       <a href="#portafolio">Portafolio</a>
       <a href="#contacto" class="nav-cta">Hablemos</a>
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -319,25 +304,24 @@
 <main>
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="wrap hero-single">
-
-      <h1 class="reveal">Ingeniero de Software Senior <em>&amp; IA</em></h1>
-
-      <p class="hero-sub reveal"><strong><span id="statYears" data-target="14">0</span> años de trayectoria</strong> diseñando e implementando soluciones de software escalables, arquitecturas en la nube e integración directa de Inteligencia Artificial para potenciar negocios reales.</p>
-
-      <div class="cases-box reveal">
-        <span class="cases-label">CASOS REALES:</span>
-        <a href="https://raizvolcanica.com" target="_blank" rel="noopener">raizvolcanica.com ↗</a>
-        <span class="sep">·</span>
-        <a href="https://www.cameliamed.com" target="_blank" rel="noopener">www.cameliamed.com ↗</a>
+    <div class="wrap hero-grid">
+      <div>
+        <h1>
+          <span class="line"><span>Ingeniería de software </span></span>
+          <span class="line"><span>para llevar tu negocio </span></span>
+          <span class="line"><span>al siguiente nivel.</span></span>
+        </h1>
+        <p class="hero-sub">Soy <strong>Oscar Hurtado</strong>, ingeniero de software senior y arquitecto cloud e IA. Llevo <strong>14 años</strong> diseñando plataformas escalables e integrando inteligencia artificial en negocios reales.</p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-primary">Cotizar mi proyecto</a>
+          <a href="#portafolio" class="btn btn-ghost">Ver portafolio</a>
+        </div>
       </div>
 
-      <div class="hero-actions reveal">
-        <a href="#contacto" class="btn btn-primary btn-magnetic">Cotizar proyecto a la medida
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-        </a>
-        <a href="#portafolio" class="btn btn-ghost">Ver portafolio</a>
+      <div class="stage">
+        <a class="stage-raiz" href="https://raizvolcanica.com" target="_blank" rel="noopener"><img src="raiz-volcanica-preview.webp" alt="Raíz Volcánica, plataforma turística" width="1100" height="579"></a>
+        <a class="stage-camelia" href="https://www.cameliamed.com" target="_blank" rel="noopener"><img src="camelia-medical-preview.webp" alt="Camelia Medical, plataforma de gestión clínica" width="1100" height="579"></a>
+        <a class="stage-phone" href="menguante/"><img src="menguante/assets/screen-fase.webp" alt="Menguante, app de agricultura lunar" width="414" height="900" data-vt="menguante-phone"></a>
       </div>
     </div>
   </section>
@@ -345,13 +329,13 @@
   <!-- SERVICIOS -->
   <section id="servicios">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div class="eyebrow">Servicios</div>
         <h2>Qué puedo construir para tu negocio</h2>
         <p>Software a la medida para operar, integrar y hacer crecer tu negocio: web, móvil, escritorio, APIs, IA y datos.</p>
       </div>
 
-      <div class="services-grid reveal">
+      <div class="services-grid">
         <div class="service">
           <span class="si">→ PLATAFORMAS WEB</span>
           <h3>Sitios y plataformas a la medida</h3>
@@ -360,7 +344,7 @@
         <div class="service">
           <span class="si">→ PRODUCTO SAAS</span>
           <h3>SaaS multi-tenant</h3>
-          <p>Software que puedes vender a varios clientes desde una sola base: autenticación, datos aislados y facturación desde el diseño.</p>
+          <p>Software que podés vender a varios clientes desde una sola base: autenticación, datos aislados y facturación desde el diseño.</p>
         </div>
         <div class="service">
           <span class="si">→ APLICACIONES</span>
@@ -389,16 +373,16 @@
   <!-- PORTAFOLIO -->
   <section id="portafolio">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div class="eyebrow">Portafolio</div>
         <h2>Plataformas construidas de principio a fin</h2>
-        <p>Proyectos propios, en producción, que muestran el mismo enfoque: arquitectura sólida primero, producto pulido después.</p>
+        <p>Proyectos en producción que muestran el mismo enfoque: arquitectura sólida primero, producto pulido después.</p>
       </div>
 
       <!-- Menguante -->
-      <div class="pf-card reveal">
-        <div class="pf-visual pf-visual--menguante">
-          <img src="menguante/assets/screen-fase.webp" alt="Pantalla principal de Menguante con fase lunar y actividades recomendadas">
+      <div class="pf-card">
+        <div class="pf-visual" style="--tint:#1D4232;">
+          <a class="pf-phone-link" href="menguante/" tabindex="-1" aria-hidden="true"><img class="pf-phone" src="menguante/assets/screen-fase.webp" alt="" width="414" height="900" loading="lazy" data-vt="menguante-phone"></a>
         </div>
         <div class="pf-body">
           <span class="pf-kicker">App para iPhone y iPad · Agricultura lunar</span>
@@ -407,7 +391,7 @@
           <div class="pf-tags">
             <span>iPhone &amp; iPad</span><span>100% offline</span><span>Calendario lunar</span><span>Bitácora de finca</span>
           </div>
-          <a href="menguante/" target="_blank" rel="noopener" class="pf-link">
+          <a href="menguante/" class="pf-link">
             Conocer Menguante
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
           </a>
@@ -415,9 +399,12 @@
       </div>
 
       <!-- Mi Soda CR -->
-      <div class="pf-card reveal">
-        <div class="pf-visual" style="background-image:url('misodacr-preview.webp');">
-          <div class="frame-bar"><span></span><span></span><span></span></div>
+      <div class="pf-card">
+        <div class="pf-visual" style="--tint:#14614C;">
+          <div class="pf-window">
+            <div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="misodacr-preview.webp" alt="Página principal de Mi Soda CR" width="1684" height="1080" loading="lazy">
+          </div>
         </div>
         <div class="pf-body">
           <span class="pf-kicker">App para iPad · Gestión de restaurantes</span>
@@ -434,9 +421,12 @@
       </div>
 
       <!-- Raiz Volcanica -->
-      <div class="pf-card reveal">
-        <div class="pf-visual" style="background-image:url('raiz-volcanica-preview.webp');">
-          <div class="frame-bar"><span></span><span></span><span></span></div>
+      <div class="pf-card">
+        <div class="pf-visual" style="--tint:#3E5049;">
+          <div class="pf-window">
+            <div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="raiz-volcanica-preview.webp" alt="Página principal de Raíz Volcánica" width="1100" height="579" loading="lazy">
+          </div>
         </div>
         <div class="pf-body">
           <span class="pf-kicker">Turismo regional · Next.js</span>
@@ -453,9 +443,12 @@
       </div>
 
       <!-- Camelia Medical -->
-      <div class="pf-card medical reveal">
-        <div class="pf-visual" style="background-image:url('camelia-medical-preview.webp');">
-          <div class="frame-bar"><span></span><span></span><span></span></div>
+      <div class="pf-card medical">
+        <div class="pf-visual" style="--tint:#8F3F4B;">
+          <div class="pf-window">
+            <div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="camelia-medical-preview.webp" alt="Página principal de Camelia Medical" width="1100" height="579" loading="lazy">
+          </div>
         </div>
         <div class="pf-body">
           <span class="pf-kicker">SaaS multi-tenant · Salud</span>
@@ -472,9 +465,12 @@
       </div>
 
       <!-- ConectaGTE -->
-      <div class="pf-card reveal">
-        <div class="pf-visual" style="background-image:url('conectagte.png');">
-          <div class="frame-bar"><span></span><span></span><span></span></div>
+      <div class="pf-card">
+        <div class="pf-visual" style="--tint:#1C3A63;">
+          <div class="pf-window">
+            <div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="conectagte.png" alt="Página principal de ConectaGTE" width="2092" height="1124" loading="lazy">
+          </div>
         </div>
         <div class="pf-body">
           <span class="pf-kicker">Directorio de profesionales · NestJS</span>
@@ -491,9 +487,12 @@
       </div>
 
       <!-- MotosGTE -->
-      <div class="pf-card reveal">
-        <div class="pf-visual" style="background-image:url('motosgte.png');">
-          <div class="frame-bar"><span></span><span></span><span></span></div>
+      <div class="pf-card">
+        <div class="pf-visual" style="--tint:#26407F;">
+          <div class="pf-window">
+            <div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="motosgte.png" alt="Página principal de MotosGTE" width="2092" height="1124" loading="lazy">
+          </div>
         </div>
         <div class="pf-body">
           <span class="pf-kicker">Marketplace C2C · NestJS</span>
@@ -508,6 +507,28 @@
           </a>
         </div>
       </div>
+
+      <!-- Dra. Fiorella López -->
+      <div class="pf-card">
+        <div class="pf-visual" style="--tint:#3F5A2E;">
+          <div class="pf-window">
+            <div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="fiorella-lopez-preview.webp" alt="Página principal de Dra. Fiorella López" width="1920" height="1080" loading="lazy">
+          </div>
+        </div>
+        <div class="pf-body">
+          <span class="pf-kicker">Sitio web · Salud</span>
+          <h3>Dra. Fiorella López</h3>
+          <p>Sitio web de una fisioterapeuta en Guayabo de Bagaces. Los pacientes encuentran los motivos de consulta más comunes, cómo es el proceso desde la primera cita hasta el alta y un blog de salud, y escriben directo por WhatsApp para coordinar.</p>
+          <div class="pf-tags">
+            <span>Sitio web</span><span>Blog</span><span>Fisioterapia</span><span>Bagaces</span>
+          </div>
+          <a href="https://drafiorella.com" target="_blank" rel="noopener" class="pf-link">
+            Visitar drafiorella.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -515,9 +536,9 @@
   <section id="contacto">
     <div class="wrap">
       <div class="eyebrow">Contacto</div>
-      <h2 class="reveal">¿Tenés una idea que necesita convertirse en software?</h2>
-      <p class="lead reveal">Escribime y conversemos sobre tu proyecto — arquitectura, alcance y cómo llevarlo a producción.</p>
-      <div class="contact-actions reveal">
+      <h2>¿Tenés una idea que necesita convertirse en software?</h2>
+      <p class="lead">Escribime y conversemos sobre tu proyecto — arquitectura, alcance y cómo llevarlo a producción.</p>
+      <div class="contact-actions">
         <a href="mailto:ohurtadon@outlook.com" class="btn btn-primary email-btn">ohurtadon@outlook.com</a>
         <a href="https://wa.me/50683945614" target="_blank" rel="noopener" class="btn btn-ghost btn-whatsapp" aria-label="Escribir por WhatsApp">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.63 1.44 5.15L2 22l5.09-1.55a9.9 9.9 0 0 0 4.95 1.32h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2Zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.3-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.51-.1.19-.15.31-.3.48-.14.17-.31.37-.44.5-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.14.46.12.63-.07.17-.19.72-.83.91-1.12.19-.29.38-.24.63-.15.25.1 1.6.76 1.87.9.27.14.45.21.52.33.07.11.07.65-.17 1.33Z"/></svg>
@@ -525,7 +546,7 @@
         </a>
         <a href="#portafolio" class="btn btn-ghost">Ver proyectos primero</a>
       </div>
-      <div class="contact-info reveal">
+      <div class="contact-info">
         <div><strong>Ubicación</strong>Guanacaste, Costa Rica</div>
         <div><strong>Modalidad</strong>Remoto / proyectos a la medida</div>
         <div><strong>Enfoque</strong>Cloud, arquitectura e IA aplicada</div>
@@ -544,92 +565,37 @@
 <script>
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
+  function setMenu(open){
+    navLinks.classList.toggle('open', open);
     navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  }
+  navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); navToggle.focus(); }
   });
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', false);
-  }));
 
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const statEl = document.getElementById('statYears');
-  function animateCount(el){
-    const target = parseInt(el.dataset.target, 10);
-    if (reduceMotion) { el.textContent = target; return; }
-    const duration = 900;
-    const start = performance.now();
-    function tick(now){
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(eased * target);
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
+  // Indicador que se desliza hacia la sección visible
+  const indicator = document.getElementById('navIndicator');
+  let current = null;
+  function moveIndicator(){
+    const show = current && !current.classList.contains('nav-cta');
+    indicator.style.opacity = show ? 1 : 0;
+    if (show) indicator.style.transform = `translateX(${current.offsetLeft}px) scaleX(${current.offsetWidth})`;
   }
-
-  const io = new IntersectionObserver((entries) => {
+  const sections = new IntersectionObserver(entries => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        if (statEl && e.target.contains(statEl)) animateCount(statEl);
-        io.unobserve(e.target);
-      }
+      if (!e.isIntersecting) return;
+      current?.removeAttribute('aria-current');
+      current = e.target.id ? navLinks.querySelector(`a[href="#${e.target.id}"]`) : null;
+      current?.setAttribute('aria-current', 'true');
+      moveIndicator();
     });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  const hero = document.querySelector('.hero');
-  const glow = document.querySelector('.hero-glow');
-  if (hero && glow && canHover && !reduceMotion) {
-    let targetX = hero.offsetWidth * 0.5, targetY = 120;
-    let curX = targetX, curY = targetY;
-
-    hero.addEventListener('mousemove', (e) => {
-      const rect = hero.getBoundingClientRect();
-      targetX = e.clientX - rect.left;
-      targetY = e.clientY - rect.top;
-    });
-
-    (function animateGlow(){
-      curX += (targetX - curX) * 0.08;
-      curY += (targetY - curY) * 0.08;
-      glow.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
-      requestAnimationFrame(animateGlow);
-    })();
-  }
-
-  const magneticBtn = document.querySelector('.btn-magnetic');
-  if (magneticBtn && canHover && !reduceMotion) {
-    magneticBtn.classList.add('magnetic-active');
-    const strength = 0.35;
-    const maxOffset = 10;
-    const padding = 40;
-    let mTargetX = 0, mTargetY = 0, mCurX = 0, mCurY = 0, pressed = false;
-
-    document.addEventListener('mousemove', (e) => {
-      const rect = magneticBtn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = e.clientX - cx;
-      const dy = e.clientY - cy;
-      const within = Math.abs(dx) < rect.width / 2 + padding && Math.abs(dy) < rect.height / 2 + padding;
-      mTargetX = within ? Math.max(-maxOffset, Math.min(maxOffset, dx * strength)) : 0;
-      mTargetY = within ? Math.max(-maxOffset, Math.min(maxOffset, dy * strength)) : 0;
-    });
-    magneticBtn.addEventListener('pointerdown', () => { pressed = true; });
-    window.addEventListener('pointerup', () => { pressed = false; });
-
-    (function animateMagnetic(){
-      mCurX += (mTargetX - mCurX) * 0.15;
-      mCurY += (mTargetY - mCurY) * 0.15;
-      magneticBtn.style.transform = `translate3d(${mCurX.toFixed(2)}px, ${mCurY.toFixed(2)}px, 0) scale(${pressed ? 0.97 : 1})`;
-      requestAnimationFrame(animateMagnetic);
-    })();
-  }
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('main > section').forEach(s => sections.observe(s));
+  addEventListener('resize', moveIndicator);
+  document.fonts?.ready.then(moveIndicator);
 </script>
 
 </body>
