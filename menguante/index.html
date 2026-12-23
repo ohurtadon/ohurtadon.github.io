@@ -8,7 +8,10 @@
 <link rel="icon" type="image/webp" href="./assets/logo-icon.webp">
 <link rel="stylesheet" href="./assets/fonts.css">
 <meta name="theme-color" content="#f3ecdc">
+<script src="../transiciones.js"></script>
 <style>
+  @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}
+  ::view-transition-group(menguante-phone){animation-duration:520ms;animation-timing-function:cubic-bezier(0.77,0,0.175,1);}
   :root{
     --cream:#f3ecdc;
     --cream-2:#ece2cc;
@@ -641,7 +644,7 @@
         </div>
         <div class="phone">
           <div class="phone-notch"></div>
-          <img src="./assets/screen-fase.webp" alt="Pantalla de fase lunar actual en Menguante, mostrando el Cuarto Menguante y actividades recomendadas" width="414" height="900" fetchpriority="high">
+          <img data-vt="menguante-phone" src="./assets/screen-fase.webp" alt="Pantalla de fase lunar actual en Menguante, mostrando el Cuarto Menguante y actividades recomendadas" width="414" height="900" fetchpriority="high">
         </div>
         <div class="floaty floaty-2">
           <span class="swatch">
